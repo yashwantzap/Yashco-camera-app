@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: yashco-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: yashco123
+      MYSQL_DATABASE: wolfrecorder
+      MYSQL_USER: yashco
+      MYSQL_PASSWORD: yashco123
+    volumes:
+      - mysql-data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    networks:
+      - yashco-network
+    command: --default-authentication-plugin=mysql_native_password
+
+  yashco-app:
+    build: .
+    container_name: yashco-camera-app
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - ./storage:/var/www/html/storage
+      - ./exports:/var/www/html/exports
+      - ./content:/var/www/html/content
+    depends_on:
+      - mysql
+    environment:
+      DB_HOST: mysql
+      DB_NAME: wolfrecorder
+      DB_USER: yashco
+      DB_PASS: yashco123
+      APACHE_DOCUMENT_ROOT: /var/www/html
+    networks:
+      - yashco-network
+
+volumes:
+  mysql-data:
+
+networks:
+  yashco-network:
+    driver: bridge

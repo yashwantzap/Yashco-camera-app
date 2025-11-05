@@ -1,0 +1,8 @@
+DEVICE="Hikvision Generic"
+PROTO="rtsp"
+MAIN_STREAM="/h264"
+SUB_STREAM="/Streaming/Channels/102"
+RTSP_PORT=554
+HTTP_PORT=80
+SOUND=0
+PTZ=0

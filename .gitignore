@@ -1,0 +1,40 @@
+!.gitignore
+!.htaccess
+exports/*
+!howl/index.html
+!howl/.htaccess
+howl/*
+DEMO_MODE
+@"
+# Dependencies
+node_modules/
+vendor/
+
+# Docker
+.dockerignore
+
+# Storage and logs
+storage/*
+!storage/.gitkeep
+exports/*
+!exports/.gitkeep
+*.log
+
+# Environment files
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Database
+*.sql
+*.sqlite
+"@ | Out-File -FilePath .gitignore -Encoding ASCII
